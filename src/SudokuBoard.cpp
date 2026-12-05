@@ -86,7 +86,7 @@ void SudokuBoard::boardClear() {
     board = {};
     fixedCells = {};
 }
-void SudokuBoard::PuzzleCreator() {
+void SudokuBoard::PuzzleCreator(int level) {
     // Clear the board first
     boardClear();
     std::array<int, 9> numbers = {1, 2, 3, 4, 5, 6, 7, 8, 9};
@@ -98,7 +98,6 @@ void SudokuBoard::PuzzleCreator() {
         board[0][i] = numbers[i]; 
     }
     solve(); // Solve the board to ensure it's a valid Sudoku puzzle
-    int level = g() % 3 + 1; // Random difficulty level between 1 and 3
     int cellsToRemove = level * 20 ;
     while (cellsToRemove > 0) {
         int row = g() % 9;

@@ -153,7 +153,17 @@
     }
 
     SudokuGame::SudokuGame(){
-        board.PuzzleCreator();
+        std::cout << "chose a difficulty level 1(easy)-3(hard): "; // Clear the console
+        bool validLevelInput = false;
+        while (!validLevelInput) {
+            std::vector<int> levelInput = readInt();
+            if (levelInput.size() == 1 && levelInput[0] >= 1 && levelInput[0] <= 3) {
+                validLevelInput = true;
+                board.PuzzleCreator(levelInput[0]);
+            } else {
+                std::cout << "Invalid input! Please enter a number between 1 and 3: ";
+            }
+        }
         isPlaying = true;
         isSolved = false;
     }
