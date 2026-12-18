@@ -154,3 +154,10 @@ bool SudokuBoard::isSolved() const {
     int col;
     return !findEmptyCell(row,col);
 }
+const std::array<std::array<int, 9>, 9>& SudokuBoard::getBoard() const {
+    return board;
+}
+
+const std::array<std::array<bool, 9>, 9>& SudokuBoard::getFixedCells() const {
+    return fixedCells;
+}

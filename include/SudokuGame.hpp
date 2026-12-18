@@ -1,8 +1,8 @@
 #pragma once
-
 #include <variant>
 #include <vector>
 #include "SudokuBoard.hpp"
+#include "GeminiClient.hpp"
 
 class SudokuGame {
 private:
@@ -18,7 +18,7 @@ private:
     std::vector<int> readInt() const;
     char readChar() const;
     bool lineCleaner(std::string& line) const;
-
+    void handleHint();
 public:
     SudokuGame();
     void run();

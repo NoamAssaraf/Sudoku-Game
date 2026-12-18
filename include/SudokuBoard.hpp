@@ -20,5 +20,6 @@ public:
     bool isCellFixed(int row, int col) const;
     int getCell(int row, int col) const;
     bool isSolved() const;
-
+    const std::array<std::array<int, 9>, 9>& getBoard() const;
+    const std::array<std::array<bool, 9>, 9>& getFixedCells() const;
 };
