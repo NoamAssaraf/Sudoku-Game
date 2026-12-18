@@ -131,9 +131,10 @@
         std::cout << "2. Clear a cell" << std::endl;
         std::cout << "3. Reset all moves" << std::endl;
         std::cout << "4. Solve the puzzle" << std::endl;
-        std::cout << "5. Quit" << std::endl;
+        std::cout << "5. Get an AI hint" << std::endl;
+        std::cout << "6. Quit" << std::endl;
         userChoice = readInt();
-        if (userChoice.size()!=1 || (userChoice[0] < 1 || userChoice[0] > 5)) {
+        if (userChoice.size()!=1 || (userChoice[0] < 1 || userChoice[0] > 6)) {
             std::cout << "Invalid choice! Please select a valid option." << std::endl;
             std::this_thread::sleep_for(std::chrono::milliseconds(1500));
             return;
@@ -147,13 +148,25 @@
         } else if (userChoice[0] == 4) {
             handleSolve();
         } else if (userChoice[0] == 5) {
+            handleHint();
+        } else if (userChoice[0] == 6) {
             std::cout << "Thanks for playing!" << std::endl;
             isPlaying = false;
         }
     }
 
     SudokuGame::SudokuGame(){
-        board.PuzzleCreator();
+        std::cout << "chose a difficulty level 1(easy)-3(hard): "; // Clear the console
+        bool validLevelInput = false;
+        while (!validLevelInput) {
+            std::vector<int> levelInput = readInt();
+            if (levelInput.size() == 1 && levelInput[0] >= 1 && levelInput[0] <= 3) {
+                validLevelInput = true;
+                board.PuzzleCreator(levelInput[0]);
+            } else {
+                std::cout << "Invalid input! Please enter a number between 1 and 3: ";
+            }
+        }
         isPlaying = true;
         isSolved = false;
     }
@@ -241,3 +254,17 @@
         }
         return true;
         }
+    void SudokuGame::handleHint() {
+        std::cout << "\nFetching hint from Gemini...\n";
+        try {
+            GeminiClient client;
+            const std::string hint = client.getHint(board.getBoard(), board.getFixedCells());
+            std::cout << "\nHint:\n" << hint << "\n";
+        } catch (const std::exception& e) {
+            std::cerr << "\nCould not fetch hint: " << e.what() << "\n";
+        }
+
+        std::cout << "\nPress Enter to continue...";
+        std::string dummy;
+        std::getline(std::cin, dummy);
+    }
