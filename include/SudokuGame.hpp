@@ -1,5 +1,5 @@
 #pragma once
-#include <variant>
+#include <string>
 #include <vector>
 #include "SudokuBoard.hpp"
 #include "GeminiClient.hpp"

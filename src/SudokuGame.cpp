@@ -4,7 +4,6 @@
 #include <chrono>
 #include <limits>
 #include <cctype>
-#include <optional>
 #include <sstream>
 #include <string>
 #include <vector>

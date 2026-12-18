@@ -114,15 +114,6 @@ std::string GeminiClient::sendGenerateContentRequest(const std::string& prompt) 
 }
 
 std::string GeminiClient::getHint(const std::array<std::array<int, 9>, 9>& board,const std::array<std::array<bool, 9>, 9>& fixedCells) {
-    if (board.size() != 9) {
-        throw std::invalid_argument("Expected a 9x9 Sudoku board.");
-    }
-    for (const auto& row : board) {
-        if (row.size() != 9) {
-            throw std::invalid_argument("Expected each Sudoku row to have 9 columns.");
-        }
-    }
-
     const std::string prompt = buildPrompt(board,fixedCells);
     const std::string rawResponse = sendGenerateContentRequest(prompt);
 
